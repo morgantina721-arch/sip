@@ -17,7 +17,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
 use subcast_core::ctx::{CoreCtx, ProgressEvent, ProgressSink};
 
-pub const SIP_APP_ID: &str = "ai.qiaomu.sip";
+pub const SIP_APP_ID: &str = "local.sip.bilingual";
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -188,7 +188,7 @@ impl SipState {
                     Arc::new(CoreCtx::open(None)?)
                 } else {
                     let sip_media_dir = data_dir.join("media-core");
-                    migrate_legacy_subcast_dir_if_needed(&sip_media_dir);
+                    // 独立版不自动复制日常使用的 SubCast 数据。
                     Arc::new(CoreCtx::open(Some(sip_media_dir))?)
                 };
                 if let Ok(eff) = subcast_core::settings::load_effective(&subcast) {

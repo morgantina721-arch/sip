@@ -14,7 +14,7 @@ const isWindows = platform() === "windows";
 mount(() => (
   <Window
     id="main"
-    title="Sip · 细品"
+    title="Sip TT"
     defaultSize={{ width: 1380, height: 860 }}
     minSize={{ width: 980, height: 640 }}
     titleBar={isWindows ? { style: "default" } : { style: "hidden", height: 36 }}
